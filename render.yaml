@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+projects:
+  - name: datavault
+    environments:
+      - name: production
+        services:
+          - runtime: node
+            region: singapore
+            autoDeployTrigger: checksPass
+            type: web
+            name: datavault-api
+            plan: free
+            buildCommand: npm ci --include=dev && npm run build -w @datavault/api
+            startCommand: node apps/api/dist/server.js
+            healthCheckPath: /api/health
+            envVars:
+              - key: NODE_VERSION
+                value: "24"
+              - key: NODE_ENV
+                value: production
+              - key: MONGOMS_DISABLE_POSTINSTALL
+                value: "1"
+              - key: MAX_DEMO_WORKSPACES
+                value: "6"
+              - key: MAX_SNAPSHOTS
+                value: "4"
+              - key: MAX_WORKSPACE_JOBS
+                value: "30"
+              - key: SESSION_SECRET
+                generateValue: true
+              - key: MONGODB_URI
+                sync: false
+              - key: WEB_HOST
+                fromService:
+                  name: datavault-web
+                  type: web
+                  envVarKey: RENDER_EXTERNAL_HOSTNAME
+              - key: REDIS_URL
+                fromService: &a1
+                  name: datavault-queue
+                  type: keyvalue
+                  property: connectionString
+          - runtime: node
+            region: singapore
+            autoDeployTrigger: checksPass
+            type: web
+            name: datavault-web
+            plan: free
+            buildCommand: npm ci --include=dev && npm run build -w @datavault/web
+            startCommand: npm run start -w @datavault/web -- --port $PORT
+            healthCheckPath: /
+            envVars:
+              - key: NODE_VERSION
+                value: "24"
+              - key: NODE_ENV
+                value: production
+              - key: MONGOMS_DISABLE_POSTINSTALL
+                value: "1"
+              - key: API_HOST
+                fromService:
+                  name: datavault-api
+                  type: web
+                  envVarKey: RENDER_EXTERNAL_HOSTNAME
+          - runtime: node
+            region: singapore
+            autoDeployTrigger: checksPass
+            type: worker
+            name: datavault-worker
+            plan: 0.5c-512mb
+            maxShutdownDelaySeconds: 120
+            buildCommand: npm ci --include=dev && npm run build -w @datavault/api
+            startCommand: node apps/api/dist/worker.js
+            envVars:
+              - key: NODE_VERSION
+                value: "24"
+              - key: NODE_ENV
+                value: production
+              - key: MONGOMS_DISABLE_POSTINSTALL
+                value: "1"
+              - key: MAX_DEMO_WORKSPACES
+                value: "6"
+              - key: MAX_SNAPSHOTS
+                value: "4"
+              - key: MAX_WORKSPACE_JOBS
+                value: "30"
+              - key: MONGODB_URI
+                sync: false
+              - key: REDIS_URL
+                fromService: *a1
+          - type: keyvalue
+            name: datavault-queue
+            plan: 256mb
+            region: singapore
+            maxmemoryPolicy: noeviction
+            persistenceMode: journal-snapshot
+            ipAllowList: []

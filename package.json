@@ -1,0 +1,38 @@
+{
+  "name": "datavault",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces",
+    "lint": "eslint apps tests",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "db:seed": "npm run seed -w @datavault/api",
+    "db:migrate": "npm run migrate -w @datavault/api",
+    "demo": "node scripts/demo.mjs",
+    "format": "prettier --write apps tests docs scripts *.json *.ts *.mjs *.yml *.yaml"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@playwright/test": "^1.57.0",
+    "@types/supertest": "^6.0.3",
+    "ajv": "^8.20.0",
+    "concurrently": "^9.2.1",
+    "eslint": "^9.39.0",
+    "mongodb-memory-server": "^10.3.0",
+    "prettier": "^3.10.1",
+    "supertest": "^7.1.4",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.48.0",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  }
+}

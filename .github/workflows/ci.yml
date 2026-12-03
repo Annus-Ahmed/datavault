@@ -1,0 +1,48 @@
+name: DataVault verification
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      redis:
+        image: redis:7.4-alpine
+        ports: [6379:6379]
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      PORT: 4095
+      WEB_ORIGIN: http://127.0.0.1:3095
+      API_URL: http://127.0.0.1:4095
+      TEST_REDIS_URL: redis://127.0.0.1:6379
+      MONGOMS_VERSION: 8.0.17
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Start full stack
+        run: |
+          node scripts/ci-infra.mjs > /tmp/infra.log 2>&1 &
+          for n in $(seq 1 60); do test -f .demo/ci.env && break; sleep 1; done
+          set -a
+          source .demo/ci.env
+          set +a
+          node apps/api/dist/server.js > /tmp/api.log 2>&1 &
+          node apps/api/dist/worker.js > /tmp/worker.log 2>&1 &
+          npm run start -w @datavault/web -- --port 3095 > /tmp/web.log 2>&1 &
+          node scripts/wait-ready.mjs
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification-evidence
+          path: |
+            test-results/
+            .demo/*.png
+            .demo/performance-results.json
