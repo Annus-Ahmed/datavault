@@ -55,5 +55,9 @@
 - No mobile app, real emails, SMS, payments or external database connection services are included.
 
 ## Deployment status
+- Published to https://github.com/BitWolf-Technologies/datavault; first GitHub Actions verification run passed all checks, including both browser workflows on Linux.
+- Atlas Cluster1 access and database-scoped datavault_app user configured with owner approval. New cluster creation hit Atlas's free-cluster quota; the existing cluster is the selected live target.
+- Render Blueprint prepared and remotely planned. Provisioning is waiting for the owner-selected workspace limit increase; rejected planning attempts created no DataVault services.
+- See docs/LIVE_DEPLOYMENT.md for deployment IDs, resource plans and live test status.
 - Local optimized build running at http://127.0.0.1:3095 with actual MongoDB and persistent Redis/BullMQ worker.
 - Deployment artifacts prepared; no cloud services provisioned and no public URL deployed.
