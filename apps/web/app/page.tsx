@@ -205,7 +205,11 @@ function App() {
   const admin = session.data.user.role === "admin";
   return (
     <div className="shell">
-      <aside className={mobile ? "sidebar open" : "sidebar"}>
+      <aside
+        className={mobile ? "sidebar open" : "sidebar"}
+        aria-label="Workspace sidebar"
+        tabIndex={0}
+      >
         <a href="#" className="brand" onClick={() => navigate("Overview")}>
           <span className="brand-icon">
             <Database size={22} />

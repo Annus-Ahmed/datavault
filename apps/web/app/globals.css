@@ -179,6 +179,14 @@ small {
   flex-direction: column;
   z-index: 30;
   border-right: 1px solid #253144;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #164e63 #0b1120;
+}
+.sidebar > * {
+  flex-shrink: 0;
 }
 .brand {
   display: flex;

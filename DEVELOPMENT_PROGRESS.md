@@ -1,6 +1,7 @@
 # Development progress
 
 ## Completed
+- Sidebar scrolls vertically within the viewport on desktop and mobile; fixed-size contents remain reachable in short windows, with keyboard focus and contained scrolling. Added matching SVG and ICO DataVault tab icons.
 - Applied the Cyber Cyan palette (2 December 2026): Cyber Cyan primary, Deep Ocean secondary, Electric Cyan accent, Obsidian Navy default background, Silver White text. Retained light-mode preferences and semantic status colours; charts and focus indicators follow the active theme.
 - Architecture, role matrix, database schema, API and milestone roadmap.
 - Next.js/React/TypeScript console with eight functional operations views, responsive navigation, Inter typography, light/dark mode, accessible dialogs, loading/error/empty states and toast feedback.
