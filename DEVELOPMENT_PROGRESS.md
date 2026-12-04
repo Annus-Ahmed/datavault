@@ -37,6 +37,7 @@
 - Root environment-file resolution and explicit web/API development port separation fixed for npm workspace commands.
 
 ## Testing results
+- Sidebar/favicon release d1d68728e588b2fb6d07901301d7ab462a0bd8f3: full GitHub CI passed (17 unit/API tests, lint, typecheck, production builds, two browser workflows). All Render application services deployed live. Public-browser verification passed wheel/keyboard scrolling, reachable footer and scroll containment at 1440×480, 390×500 and 667×320; SVG/ICO requests and metadata passed; no JavaScript errors.
 - Cyber Cyan update: lint, typecheck and production web build passed. Browser checks confirmed exact palette values, default dark mode, retained light preference after reload, mobile width and no JavaScript errors. Measured contrast: body 15.27:1, button labels 5.11:1, active navigation 5.04:1.
 - Final expanded suite: 17 unit/API integration tests passed against actual MongoDB replica set and Redis, including interrupted-claim replay and worker restart persistence.
 - Lint, API/web typecheck and API/Next.js production builds passed.

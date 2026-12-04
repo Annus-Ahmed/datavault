@@ -2,6 +2,12 @@
 
 Verified on 4 December 2026 (Asia/Karachi). All three application services report successful Render deployments and the Blueprint is synchronized.
 
+## Sidebar and favicon update
+
+Release d1d68728e588b2fb6d07901301d7ab462a0bd8f3 adds viewport-contained vertical sidebar scrolling, keyboard focus, and matching SVG/ICO tab icons. [GitHub CI](https://github.com/Annus-Ahmed/datavault/actions/runs/47402373515) passed all checks. Frontend deployment dep-dc9gpc0ae00c739igmq0, API dep-dc9gpc0ae00c739igmj0 and worker dep-dc9gpc0ae00c739igmvg are live on this release.
+
+Live browser checks passed at 1440×480, 390×500 and 667×320: mouse wheel and keyboard scroll the sidebar, its footer remains reachable, and scrolling stays inside the panel. SVG and ICO endpoints returned 200 with icon metadata present. No browser JavaScript errors occurred. URLs below are unchanged; the source commit listed in the baseline section records the original full-workflow verification.
+
 ## URLs and source
 
 - Application: https://datavault-web-wbxd.onrender.com — choose a role and Try Live Demo; no registration.
