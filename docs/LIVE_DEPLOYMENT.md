@@ -2,7 +2,8 @@
 
 ## Source and verification
 
-- GitHub: https://github.com/BitWolf-Technologies/datavault
+- GitHub: https://github.com/Annus-Ahmed/datavault (account email confirmed as bc210427058aam@vu.edu.pk).
+- Original BIT-WOLF repository remains available at https://github.com/BitWolf-Technologies/datavault; it is preserved as a separate remote.
 - Branch: main
 - Initial release commit: 8c789d2c4949215e869fb1541e6ea8223f1bd749
 - GitHub CI: https://github.com/BitWolf-Technologies/datavault/actions/runs/47159155164
@@ -19,6 +20,8 @@
 - Database credentials are supplied through Render secret environment variables and are absent from this repository.
 
 ## Render plan
+
+On 4 December 2026, the owner selected Render account annusmughal@icloud.com and confirmed that the later spelling nnusmughal@icloud.com was a typo. Target workspace: tea-d64qfmf5r7bs739elreg. Do not provision in the old BIT-WOLF workspace. The integration first returned 403 for the target workspace and now returns Unknown tool on access checks. Browser automation also cannot initialize because the Windows sandbox helper cannot start. A workspace-scoped API key may be supplied locally through the Git-ignored .env.render file; none has been supplied yet. No live application URL has been verified.
 
 - Workspace: My Workspace (tea-dc83h3tg1s2s738jtun0), Singapore.
 - Blueprint: https://dashboard.render.com/blueprint/exs-dc8q4ve7bikc73c4fdug

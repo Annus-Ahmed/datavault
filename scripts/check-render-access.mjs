@@ -1,0 +1,10 @@
+import { config } from 'dotenv';
+config({path:'.env.render',quiet:true});
+const key=process.env.RENDER_API_KEY;
+if(!key)throw new Error('Add RENDER_API_KEY to the ignored .env.render file.');
+const response=await fetch('https://api.render.com/v1/owners?limit=100',{headers:{Authorization:`Bearer ${key}`,Accept:'application/json'}});
+if(!response.ok)throw new Error(`Render authentication check failed: HTTP ${response.status}`);
+const owners=(await response.json()).map(entry=>entry.owner||entry);
+const target=owners.find(owner=>owner.id==='tea-d64qfmf5r7bs739elreg');
+console.log(JSON.stringify({workspaceAccessible:!!target,workspace:target?{id:target.id,name:target.name,email:target.email}:null}));
+if(!target)process.exitCode=1;
