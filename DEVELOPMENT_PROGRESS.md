@@ -17,7 +17,7 @@
 - None. Implementation and local verification complete.
 
 ## Remaining
-- Owner-configured cloud deployment and an actual Atlas backup/recovery drill are external release tasks.
+- An independent full Atlas backup/recovery drill remains an external operations task requiring a separate recovery environment.
 
 ## Discovered issues
 - No Docker executable available for an actual Docker image build.
@@ -48,16 +48,16 @@
 
 ## Known limitations
 - CSV/JSON supported; XLSX intentionally excluded.
-- Public logical snapshots are bounded to 11 MB content and 20 retained points. Workspaces expire after 24 hours.
+- Public logical snapshots are bounded to 11 MB content. Local defaults allow 20 retained points; the live deployment allows four (including pre-restore recovery points), six active workspaces and thirty jobs per workspace. Workspaces expire after 24 hours.
 - Full database backups are separate administrator CLI scripts, not public endpoints; an actual Atlas recovery drill remains an external deployment check.
 - The laboratory compares forced MongoDB scan strategies; measured results depend on shared-host/cache conditions and do not guarantee a speedup.
 - IP limits are in-process; deploy one API instance unless adding a shared gateway limiter.
 - No mobile app, real emails, SMS, payments or external database connection services are included.
 
 ## Deployment status
-- Published to https://github.com/BitWolf-Technologies/datavault; first GitHub Actions verification run passed all checks, including both browser workflows on Linux.
-- Atlas Cluster1 access and database-scoped datavault_app user configured with owner approval. New cluster creation hit Atlas's free-cluster quota; the existing cluster is the selected live target.
-- Render Blueprint prepared and remotely planned. Provisioning is waiting for the owner-selected workspace limit increase; rejected planning attempts created no DataVault services.
-- See docs/LIVE_DEPLOYMENT.md for deployment IDs, resource plans and live test status.
-- Local optimized build running at http://127.0.0.1:3095 with actual MongoDB and persistent Redis/BullMQ worker.
-- Deployment artifacts prepared; no cloud services provisioned and no public URL deployed.
+- Published to https://github.com/Annus-Ahmed/datavault, main, release 53804c8c9260ae3630c740afba2950d2d99043be. Personal-account GitHub Actions passed lint, typecheck, 17 unit/integration tests, production builds and both Linux browser workflows.
+- Deployed on 4 December 2026 to annusmughal@icloud.com, workspace tea-d64qfmf5r7bs739elreg. Blueprint exs-dc9g6qui0phs73ak32f0 synchronized; web, API and worker deployments are live with a private persistent Redis-compatible queue.
+- Live application: https://datavault-web-wbxd.onrender.com. API health: https://datavault-api-wbxd.onrender.com/api/health. Both health routes returned 200 with MongoDB and queue connected.
+- Atlas Cluster1, Project 0, hosts the separate datavault database through the Cluster1-scoped datavault_render user with readWrite only on datavault. Secrets are absent from Git.
+- Both live Chromium browser stories passed (3.0 minutes): real import, snapshot, edit, transactional recovery, measured performance, desktop/mobile navigation, themes, read-only authorization and logout.
+- See docs/LIVE_DEPLOYMENT.md for deployment IDs, plans, measured evidence and additional live security results.

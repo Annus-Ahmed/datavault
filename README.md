@@ -2,6 +2,8 @@
 
 A working database migration, integrity, snapshot and recovery portfolio application for **BIT-WOLF**. Fictional brand: **DataVault**, with the **Northstar Commerce** dataset. This is an isolated public demonstration, not a production database administration console.
 
+**[Try the live application](https://datavault-web-wbxd.onrender.com)** · [API health](https://datavault-api-wbxd.onrender.com/api/health) · [GitHub](https://github.com/Annus-Ahmed/datavault). Choose a role and select **Try Live Demo**; no registration is required. Free Render web services can take a minute to wake after inactivity. See the [live deployment record](docs/LIVE_DEPLOYMENT.md) for resources and verification.
+
 ## Stack and architecture
 
 - Web: Next.js App Router, React, TypeScript, Tailwind CSS 4, shadcn-style Radix UI primitives, Lucide, TanStack Query, React Hook Form/Zod, Recharts, bundled Inter fonts.
@@ -98,7 +100,7 @@ docs/                           Architecture, security, deployment and operation
 - [Measured performance results](docs/PERFORMANCE.md)
 - [Roadmap](PROJECT_PLAN.md) and [development progress](DEVELOPMENT_PROGRESS.md)
 
-No cloud resources have been provisioned automatically. Deployment requires an owned GitHub repository, Vercel/Render projects and Atlas connection configuration. The supplied configuration prepares these services without embedding secrets.
+The live release runs the Next.js frontend, Express API, separate BullMQ worker and private persistent Key Value queue on Render, with the isolated datavault database on MongoDB Atlas Cluster1. The root render.yaml reproduces this topology; Vercel remains an alternative frontend deployment. All database credentials and session secrets are supplied through secret environment variables.
 
 ## Intentional limits
 

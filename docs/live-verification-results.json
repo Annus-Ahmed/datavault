@@ -1,0 +1,935 @@
+{
+  "baseURL": "https://datavault-web-wbxd.onrender.com",
+  "checkedAt": "2026-12-04T18:32:05.774Z",
+  "checks": [
+    "Unauthenticated access and invalid role rejected",
+    "Untrusted cross-origin write rejected",
+    "Secure HttpOnly SameSite cookie",
+    "Actual repeated import completes without duplicate records",
+    "Record edits, searches and reports isolated across visitors",
+    "Invalid pagination, empty import rejected; regex search treated literally",
+    "Operator restoration denied and foreign snapshot hidden",
+    "Actual Atlas query execution plans and repeated measurements captured",
+    "Reset restores seed count and preserves other visitor dataset",
+    "Logout invalidates server session"
+  ],
+  "performance": [
+    {
+      "_id": "6b13076698838734b94950ad",
+      "workspace": "6b130727db92539941bbb949",
+      "conditions": {
+        "engine": "MongoDB",
+        "records": 55503,
+        "orders": 50000,
+        "runs": 5,
+        "query": "orders for CUS-42",
+        "method": "Same query; forced $natural versus compound index. Collection scans examine the physical shared collection; query results are workspace-scoped. Wall-clock includes network; warm cache and shared host can affect timings."
+      },
+      "measurements": [
+        {
+          "run": 1,
+          "mode": "collection",
+          "ms": 310.835,
+          "serverMs": 246,
+          "docs": 333009,
+          "keys": 0,
+          "returned": 10,
+          "plan": {
+            "isCached": false,
+            "stage": "COLLSCAN",
+            "filter": {
+              "$and": [
+                {
+                  "data.customerId": {
+                    "$eq": "CUS-42"
+                  }
+                },
+                {
+                  "dataset": {
+                    "$eq": "6b130727db92539941bbb94b"
+                  }
+                },
+                {
+                  "generation": {
+                    "$eq": 1
+                  }
+                },
+                {
+                  "model": {
+                    "$eq": "order"
+                  }
+                },
+                {
+                  "workspace": {
+                    "$eq": "6b130727db92539941bbb949"
+                  }
+                }
+              ]
+            },
+            "direction": "forward"
+          }
+        },
+        {
+          "run": 1,
+          "mode": "index",
+          "ms": 63.662,
+          "serverMs": 0,
+          "docs": 10,
+          "keys": 10,
+          "returned": 10,
+          "plan": {
+            "isCached": false,
+            "stage": "FETCH",
+            "filter": {
+              "dataset": {
+                "$eq": "6b130727db92539941bbb94b"
+              }
+            },
+            "inputStage": {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "workspace": 1,
+                "generation": 1,
+                "model": 1,
+                "data.customerId": 1,
+                "data.date": -1
+              },
+              "indexName": "workspace_1_generation_1_model_1_data.customerId_1_data.date_-1",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "workspace": [],
+                "generation": [],
+                "model": [],
+                "data.customerId": [],
+                "data.date": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "workspace": [
+                  "[ObjectId('6b130727db92539941bbb949'), ObjectId('6b130727db92539941bbb949')]"
+                ],
+                "generation": [
+                  "[1, 1]"
+                ],
+                "model": [
+                  "[\"order\", \"order\"]"
+                ],
+                "data.customerId": [
+                  "[\"CUS-42\", \"CUS-42\"]"
+                ],
+                "data.date": [
+                  "[MaxKey, MinKey]"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "run": 2,
+          "mode": "collection",
+          "ms": 282.264,
+          "serverMs": 218,
+          "docs": 333009,
+          "keys": 0,
+          "returned": 10,
+          "plan": {
+            "isCached": false,
+            "stage": "COLLSCAN",
+            "filter": {
+              "$and": [
+                {
+                  "data.customerId": {
+                    "$eq": "CUS-42"
+                  }
+                },
+                {
+                  "dataset": {
+                    "$eq": "6b130727db92539941bbb94b"
+                  }
+                },
+                {
+                  "generation": {
+                    "$eq": 1
+                  }
+                },
+                {
+                  "model": {
+                    "$eq": "order"
+                  }
+                },
+                {
+                  "workspace": {
+                    "$eq": "6b130727db92539941bbb949"
+                  }
+                }
+              ]
+            },
+            "direction": "forward"
+          }
+        },
+        {
+          "run": 2,
+          "mode": "index",
+          "ms": 63.717,
+          "serverMs": 0,
+          "docs": 10,
+          "keys": 10,
+          "returned": 10,
+          "plan": {
+            "isCached": false,
+            "stage": "FETCH",
+            "filter": {
+              "dataset": {
+                "$eq": "6b130727db92539941bbb94b"
+              }
+            },
+            "inputStage": {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "workspace": 1,
+                "generation": 1,
+                "model": 1,
+                "data.customerId": 1,
+                "data.date": -1
+              },
+              "indexName": "workspace_1_generation_1_model_1_data.customerId_1_data.date_-1",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "workspace": [],
+                "generation": [],
+                "model": [],
+                "data.customerId": [],
+                "data.date": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "workspace": [
+                  "[ObjectId('6b130727db92539941bbb949'), ObjectId('6b130727db92539941bbb949')]"
+                ],
+                "generation": [
+                  "[1, 1]"
+                ],
+                "model": [
+                  "[\"order\", \"order\"]"
+                ],
+                "data.customerId": [
+                  "[\"CUS-42\", \"CUS-42\"]"
+                ],
+                "data.date": [
+                  "[MaxKey, MinKey]"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "run": 3,
+          "mode": "collection",
+          "ms": 279.301,
+          "serverMs": 215,
+          "docs": 333009,
+          "keys": 0,
+          "returned": 10,
+          "plan": {
+            "isCached": false,
+            "stage": "COLLSCAN",
+            "filter": {
+              "$and": [
+                {
+                  "data.customerId": {
+                    "$eq": "CUS-42"
+                  }
+                },
+                {
+                  "dataset": {
+                    "$eq": "6b130727db92539941bbb94b"
+                  }
+                },
+                {
+                  "generation": {
+                    "$eq": 1
+                  }
+                },
+                {
+                  "model": {
+                    "$eq": "order"
+                  }
+                },
+                {
+                  "workspace": {
+                    "$eq": "6b130727db92539941bbb949"
+                  }
+                }
+              ]
+            },
+            "direction": "forward"
+          }
+        },
+        {
+          "run": 3,
+          "mode": "index",
+          "ms": 63.695,
+          "serverMs": 0,
+          "docs": 10,
+          "keys": 10,
+          "returned": 10,
+          "plan": {
+            "isCached": false,
+            "stage": "FETCH",
+            "filter": {
+              "dataset": {
+                "$eq": "6b130727db92539941bbb94b"
+              }
+            },
+            "inputStage": {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "workspace": 1,
+                "generation": 1,
+                "model": 1,
+                "data.customerId": 1,
+                "data.date": -1
+              },
+              "indexName": "workspace_1_generation_1_model_1_data.customerId_1_data.date_-1",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "workspace": [],
+                "generation": [],
+                "model": [],
+                "data.customerId": [],
+                "data.date": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "workspace": [
+                  "[ObjectId('6b130727db92539941bbb949'), ObjectId('6b130727db92539941bbb949')]"
+                ],
+                "generation": [
+                  "[1, 1]"
+                ],
+                "model": [
+                  "[\"order\", \"order\"]"
+                ],
+                "data.customerId": [
+                  "[\"CUS-42\", \"CUS-42\"]"
+                ],
+                "data.date": [
+                  "[MaxKey, MinKey]"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "run": 4,
+          "mode": "collection",
+          "ms": 281.246,
+          "serverMs": 217,
+          "docs": 333009,
+          "keys": 0,
+          "returned": 10,
+          "plan": {
+            "isCached": false,
+            "stage": "COLLSCAN",
+            "filter": {
+              "$and": [
+                {
+                  "data.customerId": {
+                    "$eq": "CUS-42"
+                  }
+                },
+                {
+                  "dataset": {
+                    "$eq": "6b130727db92539941bbb94b"
+                  }
+                },
+                {
+                  "generation": {
+                    "$eq": 1
+                  }
+                },
+                {
+                  "model": {
+                    "$eq": "order"
+                  }
+                },
+                {
+                  "workspace": {
+                    "$eq": "6b130727db92539941bbb949"
+                  }
+                }
+              ]
+            },
+            "direction": "forward"
+          }
+        },
+        {
+          "run": 4,
+          "mode": "index",
+          "ms": 63.42,
+          "serverMs": 0,
+          "docs": 10,
+          "keys": 10,
+          "returned": 10,
+          "plan": {
+            "isCached": false,
+            "stage": "FETCH",
+            "filter": {
+              "dataset": {
+                "$eq": "6b130727db92539941bbb94b"
+              }
+            },
+            "inputStage": {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "workspace": 1,
+                "generation": 1,
+                "model": 1,
+                "data.customerId": 1,
+                "data.date": -1
+              },
+              "indexName": "workspace_1_generation_1_model_1_data.customerId_1_data.date_-1",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "workspace": [],
+                "generation": [],
+                "model": [],
+                "data.customerId": [],
+                "data.date": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "workspace": [
+                  "[ObjectId('6b130727db92539941bbb949'), ObjectId('6b130727db92539941bbb949')]"
+                ],
+                "generation": [
+                  "[1, 1]"
+                ],
+                "model": [
+                  "[\"order\", \"order\"]"
+                ],
+                "data.customerId": [
+                  "[\"CUS-42\", \"CUS-42\"]"
+                ],
+                "data.date": [
+                  "[MaxKey, MinKey]"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "run": 5,
+          "mode": "collection",
+          "ms": 282.554,
+          "serverMs": 218,
+          "docs": 333009,
+          "keys": 0,
+          "returned": 10,
+          "plan": {
+            "isCached": false,
+            "stage": "COLLSCAN",
+            "filter": {
+              "$and": [
+                {
+                  "data.customerId": {
+                    "$eq": "CUS-42"
+                  }
+                },
+                {
+                  "dataset": {
+                    "$eq": "6b130727db92539941bbb94b"
+                  }
+                },
+                {
+                  "generation": {
+                    "$eq": 1
+                  }
+                },
+                {
+                  "model": {
+                    "$eq": "order"
+                  }
+                },
+                {
+                  "workspace": {
+                    "$eq": "6b130727db92539941bbb949"
+                  }
+                }
+              ]
+            },
+            "direction": "forward"
+          }
+        },
+        {
+          "run": 5,
+          "mode": "index",
+          "ms": 63.309,
+          "serverMs": 0,
+          "docs": 10,
+          "keys": 10,
+          "returned": 10,
+          "plan": {
+            "isCached": false,
+            "stage": "FETCH",
+            "filter": {
+              "dataset": {
+                "$eq": "6b130727db92539941bbb94b"
+              }
+            },
+            "inputStage": {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "workspace": 1,
+                "generation": 1,
+                "model": 1,
+                "data.customerId": 1,
+                "data.date": -1
+              },
+              "indexName": "workspace_1_generation_1_model_1_data.customerId_1_data.date_-1",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "workspace": [],
+                "generation": [],
+                "model": [],
+                "data.customerId": [],
+                "data.date": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "workspace": [
+                  "[ObjectId('6b130727db92539941bbb949'), ObjectId('6b130727db92539941bbb949')]"
+                ],
+                "generation": [
+                  "[1, 1]"
+                ],
+                "model": [
+                  "[\"order\", \"order\"]"
+                ],
+                "data.customerId": [
+                  "[\"CUS-42\", \"CUS-42\"]"
+                ],
+                "data.date": [
+                  "[MaxKey, MinKey]"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "aggregation": [
+        {
+          "_id": "PRD-344",
+          "revenueCents": 15554600,
+          "orders": 100
+        },
+        {
+          "_id": "PRD-172",
+          "revenueCents": 15500200,
+          "orders": 100
+        },
+        {
+          "_id": "PRD-336",
+          "revenueCents": 15473000,
+          "orders": 100
+        },
+        {
+          "_id": "PRD-164",
+          "revenueCents": 15418600,
+          "orders": 100
+        },
+        {
+          "_id": "PRD-328",
+          "revenueCents": 15391400,
+          "orders": 100
+        }
+      ],
+      "pagination": [
+        {
+          "run": 1,
+          "mode": "offset",
+          "offset": 40000,
+          "ms": 485.417,
+          "docs": 40020,
+          "keys": 40020,
+          "returned": 20,
+          "plan": {
+            "isCached": false,
+            "stage": "LIMIT",
+            "limitAmount": 20,
+            "inputStage": {
+              "stage": "SKIP",
+              "skipAmount": 40000,
+              "inputStage": {
+                "stage": "FETCH",
+                "filter": {
+                  "dataset": {
+                    "$eq": "6b130727db92539941bbb94b"
+                  }
+                },
+                "inputStage": {
+                  "stage": "IXSCAN",
+                  "keyPattern": {
+                    "workspace": 1,
+                    "generation": 1,
+                    "model": 1,
+                    "key": 1
+                  },
+                  "indexName": "workspace_1_generation_1_model_1_key_1",
+                  "isMultiKey": false,
+                  "multiKeyPaths": {
+                    "workspace": [],
+                    "generation": [],
+                    "model": [],
+                    "key": []
+                  },
+                  "isUnique": true,
+                  "isSparse": false,
+                  "isPartial": false,
+                  "indexVersion": 2,
+                  "direction": "forward",
+                  "indexBounds": {
+                    "workspace": [
+                      "[ObjectId('6b130727db92539941bbb949'), ObjectId('6b130727db92539941bbb949')]"
+                    ],
+                    "generation": [
+                      "[1, 1]"
+                    ],
+                    "model": [
+                      "[\"order\", \"order\"]"
+                    ],
+                    "key": [
+                      "[MinKey, MaxKey]"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "run": 1,
+          "mode": "cursor",
+          "offset": 40000,
+          "ms": 64.093,
+          "docs": 20,
+          "keys": 20,
+          "returned": 20,
+          "plan": {
+            "isCached": false,
+            "stage": "LIMIT",
+            "limitAmount": 20,
+            "inputStage": {
+              "stage": "FETCH",
+              "filter": {
+                "dataset": {
+                  "$eq": "6b130727db92539941bbb94b"
+                }
+              },
+              "inputStage": {
+                "stage": "IXSCAN",
+                "keyPattern": {
+                  "workspace": 1,
+                  "generation": 1,
+                  "model": 1,
+                  "key": 1
+                },
+                "indexName": "workspace_1_generation_1_model_1_key_1",
+                "isMultiKey": false,
+                "multiKeyPaths": {
+                  "workspace": [],
+                  "generation": [],
+                  "model": [],
+                  "key": []
+                },
+                "isUnique": true,
+                "isSparse": false,
+                "isPartial": false,
+                "indexVersion": 2,
+                "direction": "forward",
+                "indexBounds": {
+                  "workspace": [
+                    "[ObjectId('6b130727db92539941bbb949'), ObjectId('6b130727db92539941bbb949')]"
+                  ],
+                  "generation": [
+                    "[1, 1]"
+                  ],
+                  "model": [
+                    "[\"order\", \"order\"]"
+                  ],
+                  "key": [
+                    "(\"ORD-45999\", {})"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "run": 2,
+          "mode": "offset",
+          "offset": 40000,
+          "ms": 485.546,
+          "docs": 40020,
+          "keys": 40020,
+          "returned": 20,
+          "plan": {
+            "isCached": false,
+            "stage": "LIMIT",
+            "limitAmount": 20,
+            "inputStage": {
+              "stage": "SKIP",
+              "skipAmount": 40000,
+              "inputStage": {
+                "stage": "FETCH",
+                "filter": {
+                  "dataset": {
+                    "$eq": "6b130727db92539941bbb94b"
+                  }
+                },
+                "inputStage": {
+                  "stage": "IXSCAN",
+                  "keyPattern": {
+                    "workspace": 1,
+                    "generation": 1,
+                    "model": 1,
+                    "key": 1
+                  },
+                  "indexName": "workspace_1_generation_1_model_1_key_1",
+                  "isMultiKey": false,
+                  "multiKeyPaths": {
+                    "workspace": [],
+                    "generation": [],
+                    "model": [],
+                    "key": []
+                  },
+                  "isUnique": true,
+                  "isSparse": false,
+                  "isPartial": false,
+                  "indexVersion": 2,
+                  "direction": "forward",
+                  "indexBounds": {
+                    "workspace": [
+                      "[ObjectId('6b130727db92539941bbb949'), ObjectId('6b130727db92539941bbb949')]"
+                    ],
+                    "generation": [
+                      "[1, 1]"
+                    ],
+                    "model": [
+                      "[\"order\", \"order\"]"
+                    ],
+                    "key": [
+                      "[MinKey, MaxKey]"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "run": 2,
+          "mode": "cursor",
+          "offset": 40000,
+          "ms": 64.3,
+          "docs": 20,
+          "keys": 20,
+          "returned": 20,
+          "plan": {
+            "isCached": false,
+            "stage": "LIMIT",
+            "limitAmount": 20,
+            "inputStage": {
+              "stage": "FETCH",
+              "filter": {
+                "dataset": {
+                  "$eq": "6b130727db92539941bbb94b"
+                }
+              },
+              "inputStage": {
+                "stage": "IXSCAN",
+                "keyPattern": {
+                  "workspace": 1,
+                  "generation": 1,
+                  "model": 1,
+                  "key": 1
+                },
+                "indexName": "workspace_1_generation_1_model_1_key_1",
+                "isMultiKey": false,
+                "multiKeyPaths": {
+                  "workspace": [],
+                  "generation": [],
+                  "model": [],
+                  "key": []
+                },
+                "isUnique": true,
+                "isSparse": false,
+                "isPartial": false,
+                "indexVersion": 2,
+                "direction": "forward",
+                "indexBounds": {
+                  "workspace": [
+                    "[ObjectId('6b130727db92539941bbb949'), ObjectId('6b130727db92539941bbb949')]"
+                  ],
+                  "generation": [
+                    "[1, 1]"
+                  ],
+                  "model": [
+                    "[\"order\", \"order\"]"
+                  ],
+                  "key": [
+                    "(\"ORD-45999\", {})"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "run": 3,
+          "mode": "offset",
+          "offset": 40000,
+          "ms": 488.162,
+          "docs": 40020,
+          "keys": 40020,
+          "returned": 20,
+          "plan": {
+            "isCached": false,
+            "stage": "LIMIT",
+            "limitAmount": 20,
+            "inputStage": {
+              "stage": "SKIP",
+              "skipAmount": 40000,
+              "inputStage": {
+                "stage": "FETCH",
+                "filter": {
+                  "dataset": {
+                    "$eq": "6b130727db92539941bbb94b"
+                  }
+                },
+                "inputStage": {
+                  "stage": "IXSCAN",
+                  "keyPattern": {
+                    "workspace": 1,
+                    "generation": 1,
+                    "model": 1,
+                    "key": 1
+                  },
+                  "indexName": "workspace_1_generation_1_model_1_key_1",
+                  "isMultiKey": false,
+                  "multiKeyPaths": {
+                    "workspace": [],
+                    "generation": [],
+                    "model": [],
+                    "key": []
+                  },
+                  "isUnique": true,
+                  "isSparse": false,
+                  "isPartial": false,
+                  "indexVersion": 2,
+                  "direction": "forward",
+                  "indexBounds": {
+                    "workspace": [
+                      "[ObjectId('6b130727db92539941bbb949'), ObjectId('6b130727db92539941bbb949')]"
+                    ],
+                    "generation": [
+                      "[1, 1]"
+                    ],
+                    "model": [
+                      "[\"order\", \"order\"]"
+                    ],
+                    "key": [
+                      "[MinKey, MaxKey]"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "run": 3,
+          "mode": "cursor",
+          "offset": 40000,
+          "ms": 64.262,
+          "docs": 20,
+          "keys": 20,
+          "returned": 20,
+          "plan": {
+            "isCached": false,
+            "stage": "LIMIT",
+            "limitAmount": 20,
+            "inputStage": {
+              "stage": "FETCH",
+              "filter": {
+                "dataset": {
+                  "$eq": "6b130727db92539941bbb94b"
+                }
+              },
+              "inputStage": {
+                "stage": "IXSCAN",
+                "keyPattern": {
+                  "workspace": 1,
+                  "generation": 1,
+                  "model": 1,
+                  "key": 1
+                },
+                "indexName": "workspace_1_generation_1_model_1_key_1",
+                "isMultiKey": false,
+                "multiKeyPaths": {
+                  "workspace": [],
+                  "generation": [],
+                  "model": [],
+                  "key": []
+                },
+                "isUnique": true,
+                "isSparse": false,
+                "isPartial": false,
+                "indexVersion": 2,
+                "direction": "forward",
+                "indexBounds": {
+                  "workspace": [
+                    "[ObjectId('6b130727db92539941bbb949'), ObjectId('6b130727db92539941bbb949')]"
+                  ],
+                  "generation": [
+                    "[1, 1]"
+                  ],
+                  "model": [
+                    "[\"order\", \"order\"]"
+                  ],
+                  "key": [
+                    "(\"ORD-45999\", {})"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ],
+      "createdAt": "2026-12-04T18:33:10.573Z",
+      "updatedAt": "2026-12-04T18:33:10.573Z",
+      "__v": 0
+    }
+  ],
+  "cleanup": "The two recorded successful API-verification workspaces were expired, and their 111,000 business records removed. Other test fixtures retain their normal 24-hour expiry."
+}
